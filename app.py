@@ -7,6 +7,7 @@ Integrates:
 - Conversational Clinical AI Reasoner
 - Static Web Hosting (Serves index.html, CSS, JS)
 """
+from flask_cors import CORS
 
 import os
 import sys
@@ -112,6 +113,10 @@ if not (os.environ.get('SECRET_KEY', '').strip() or os.environ.get('FLASK_SECRET
 app.config['SESSION_COOKIE_NAME'] = 'healthpulse_session'
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=30)
 app.register_blueprint(auth.auth_bp)
+
+CORS(app, origins=[
+    "https://health-pulse000.netlify.app"
+])
 
 REPORT_MAX_BYTES = 8 * 1024 * 1024
 REPORT_CONFIDENCE_THRESHOLD = 0.85
