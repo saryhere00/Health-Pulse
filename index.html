@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>HealthPulse | Health Learning Demo</title>
+
+  <!-- PWA / Mobile App Meta -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="HealthPulse">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/verify.css">
+  <link rel="stylesheet" href="/css/polish.css">
+</head>
+<body data-history-owner="">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       TOP NAVIGATION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <header class="header-top">
+    <div class="container nav-container">
+      <a href="#" class="brand-wrapper" data-jump-tab="dashboard">
+        <div class="brand-logo-icon">🩺</div>
+        <div class="brand-info">
+          <h1>HealthPulse AI</h1>
+          <p>Virtual healthcare companion</p>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><button type="button" class="nav-item active" data-tab="dashboard" aria-controls="dashboard-pane" aria-current="page">🏠 Dashboard</button></li>
+          <li><button type="button" class="nav-item" data-tab="specialists" aria-controls="specialists-pane">🩺 Specialists</button></li>
+          <li><button type="button" class="nav-item" data-tab="ai-doctor" aria-controls="ai-doctor-pane">💬 AI Doctor</button></li>
+          <li><button type="button" class="nav-item" data-tab="voice" aria-controls="voice-pane">🎙️ Voice</button></li>
+          <li><button type="button" class="nav-item" data-tab="assessment" aria-controls="assessment-pane">📊 Risk Assessment</button></li>
+          <li><button type="button" class="nav-item" data-tab="reports" aria-controls="reports-pane">📄 Reports</button></li>
+          <li><button type="button" class="nav-item" data-tab="verify" aria-controls="verify-pane">🔍 Verify</button></li>
+          <li><button type="button" class="nav-item" data-tab="conversations" aria-controls="conversations-pane">🗂️ History</button></li>
+          <li><button type="button" class="nav-item" data-tab="profile" aria-controls="profile-pane">⚙️ Profile</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-install-pwa" id="btn-install-pwa" title="Download / install HealthPulse on your device" hidden>
+          📲 Install App
+        </button>
+        <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span id="theme-toggle-icon">🌙</span>
+        </button>
+        <button type="button" class="backend-indicator" id="backend-toggle-btn" aria-pressed="true" title="The site can show a simple demo score or use its trained example model. Neither gives medical advice.">
+          <span class="status-dot simulated" id="backend-status-dot"></span>
+          <span id="backend-status-text" aria-live="polite">Checking result options…</span>
+        </button>
+        <button type="button" class="btn-logout" id="btn-logout" title="Log out of HealthPulse">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       DISCLAIMER BANNER
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <aside class="alert-banner" role="complementary" aria-label="Disclaimer">
+    <div class="container alert-banner-inner">
+      <div>
+        <button class="btn btn-sm btn-secondary btn-print-report" title="Opens browser print dialog — choose 'Save as PDF' to export" hidden>🖨️ Print / Save Summary</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       MAIN APPLICATION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <main class="main-content" id="main-content">
+    <div class="container">
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           V2 TAB 1 — PERSONALIZED DASHBOARD
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="dashboard-pane" class="tab-pane active" aria-labelledby="v2-dash-welcome">
+        <div class="v2-hero">
+          <div style="position:relative;z-index:1">
+            <span class="v2-hero-eyebrow">Your health dashboard</span>
+            <h2 id="v2-dash-welcome">Welcome back</h2>
+            <p>Ask a health question, explore a sample screening, or review a lab report. These tools are for learning.</p>
+            <div class="v2-hero-actions">
+              <button type="button" class="v2-btn-hero-primary" data-jump-tab="ai-doctor">💬 Start AI Consultation</button>
+              <button type="button" class="v2-btn-hero-ghost" data-jump-tab="voice">🎙️ Voice Assistant</button>
+              <button type="button" class="v2-btn-hero-ghost" data-jump-tab="assessment">📊 Run Risk Screening</button>
+            </div>
+          </div>
+          <div class="v2-hero-stats">
+            <div class="v2-stat-glass"><strong id="v2-stat-specialists">8</strong><span>AI Specialists</span></div>
+            <div class="v2-stat-glass"><strong id="v2-stat-convs">0</strong><span>Conversations</span></div>
+            <div class="v2-stat-glass"><strong id="v2-stat-assessments">0</strong><span>ML Screenings</span></div>
+            <div class="v2-stat-glass"><strong id="v2-stat-reports">0</strong><span>Saved Reports</span></div>
+          </div>
+        </div>
+
+        <div class="v2-dash-grid">
+          <div class="v2-card">
+            <div class="v2-card-header">
+              <h3>Quick-Launch Specialists</h3>
+              <button type="button" class="v2-link-btn" data-jump-tab="specialists">View all 8 →</button>
+            </div>
+            <div id="v2-dash-specialists" class="v2-activity-list"></div>
+          </div>
+          <div class="v2-card">
+            <div class="v2-card-header">
+              <h3>Recent AI Conversations</h3>
+              <button type="button" class="v2-link-btn" data-jump-tab="conversations">History →</button>
+            </div>
+            <ul id="v2-dash-recent-convs" class="v2-activity-list"><li class="v2-empty-inline">Loading…</li></ul>
+          </div>
+          <div class="v2-card">
+            <div class="v2-card-header">
+              <h3>Recent ML Assessments</h3>
+              <button type="button" class="v2-link-btn" data-jump-tab="history">Records →</button>
+            </div>
+            <ul id="v2-dash-recent-assessments" class="v2-activity-list"><li class="v2-empty-inline">Loading…</li></ul>
+          </div>
+        </div>
+
+        <div class="v2-card">
+          <div class="v2-card-header">
+            <h3>Private Medical Reports</h3>
+            <button type="button" class="v2-link-btn" data-jump-tab="reports">Manage reports →</button>
+          </div>
+          <ul id="v2-dash-recent-reports" class="v2-activity-list"><li class="v2-empty-inline">Loading…</li></ul>
+        </div>
+        <div class="v2-disclaimer-bar">
+          <strong>Medical Safety Notice:</strong> HealthPulse AI provides educational health information and synthetic screening demos only. It cannot diagnose illnesses, prescribe medication, or replace a licensed clinician. In an emergency, call 911 or your local emergency number immediately.
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           V2 TAB 2 — AI HEALTH SPECIALISTS
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="specialists-pane" class="tab-pane" aria-labelledby="v2-spec-heading" hidden>
+        <div class="v2-section-header">
+          <div>
+            <h2 id="v2-spec-heading">AI Health Specialists</h2>
+            <p>Choose a specialized virtual health assistant with tailored expertise, follow-up questions, and safety guardrails.</p>
+          </div>
+          <span class="v2-ai-mode-pill"><span class="v2-ai-mode-dot"></span>Checking AI mode…</span>
+        </div>
+        <div id="v2-specialists-grid" class="v2-specialists-grid"></div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           V2 TAB 3 — AI DOCTOR CONVERSATIONAL CHAT
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="ai-doctor-pane" class="tab-pane" aria-labelledby="v2-chat-spec-name" hidden>
+        <div class="v2-section-header">
+          <div>
+            <h2>AI Doctor Consultation</h2>
+            <p>Context-aware conversations with structured preliminary assessments and safety triage.</p>
+          </div>
+          <span class="v2-ai-mode-pill"><span class="v2-ai-mode-dot"></span>Checking AI mode…</span>
+        </div>
+
+        <div class="v2-chat-shell">
+          <aside class="v2-chat-sidebar" aria-label="Specialist sessions">
+            <label for="v2-chat-specialist-select" style="font-size:0.78rem;font-weight:700;color:var(--v2-muted)">Active Specialist</label>
+            <select id="v2-chat-specialist-select" class="form-select"></select>
+            <button type="button" class="btn btn-sm btn-primary" id="v2-btn-new-conv">+ New Conversation</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="v2-btn-clear-conv">Clear Specialist Chats</button>
+            <ul id="v2-chat-conv-list" class="v2-conv-list"></ul>
+          </aside>
+
+          <div class="v2-chat-main">
+            <header class="v2-chat-topbar">
+              <div class="v2-chat-spec-info">
+                <span id="v2-chat-spec-icon" style="font-size:26px">🩺</span>
+                <div>
+                  <h3 id="v2-chat-spec-name">AI General Physician Assistant</h3>
+                  <span id="v2-chat-spec-badge">Primary Care &amp; Triage</span>
+                </div>
+              </div>
+              <div class="v2-chat-top-actions">
+                <button type="button" class="btn btn-sm btn-secondary" id="v2-btn-regen" title="Regenerate last response">↻ Regenerate</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-jump-tab="voice">🎙️ Voice Mode</button>
+              </div>
+            </header>
+
+            <div id="v2-safety-banner" class="v2-safety-banner" role="alert" hidden></div>
+            <div id="v2-chat-messages" class="v2-chat-messages" role="log" aria-live="polite"></div>
+            <div id="v2-prompts-bar" class="v2-prompts-bar" aria-label="Suggested prompts"></div>
+
+            <form id="v2-chat-form" class="v2-chat-composer">
+              <button type="button" id="v2-chat-mic-btn" class="v2-icon-btn" title="Speak message (Speech-to-Text)" aria-label="Speak message">🎙️</button>
+              <textarea id="v2-chat-input" rows="1" maxlength="4000" placeholder="Describe your symptoms or ask a health question…" aria-label="Message AI specialist"></textarea>
+              <button type="submit" class="btn btn-primary" id="v2-chat-send-btn">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           V2 TAB 4 — VOICE ASSISTANT STUDIO
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="voice-pane" class="tab-pane" aria-labelledby="v2-voice-heading" hidden>
+        <div class="v2-voice-studio">
+          <h2 id="v2-voice-heading" style="margin:0 0 6px;font-family:'Plus Jakarta Sans',sans-serif">Voice Healthcare Assistant</h2>
+          <p style="margin:0;color:var(--v2-muted);font-size:0.92rem">Speak naturally, review your transcript, and hear AI responses read aloud.</p>
+
+          <div class="v2-voice-controls-row" style="margin-top:16px">
+            <select id="v2-voice-specialist-select" class="form-select" aria-label="Choose AI specialist"></select>
+            <select id="v2-voice-select" class="form-select" aria-label="Choose playback voice"></select>
+          </div>
+
+          <div class="v2-voice-orb-wrap">
+            <button type="button" id="v2-voice-orb" class="v2-voice-orb" aria-label="Tap to start or stop speaking">🎙️</button>
+            <p id="v2-voice-state" role="status" aria-live="polite" style="margin:0;font-weight:600;color:var(--v2-text)">Tap the microphone to start speaking</p>
+          </div>
+
+          <div class="v2-voice-transcript-box">
+            <label for="v2-voice-transcript" style="font-size:0.8rem;font-weight:700;color:var(--v2-muted)">Recognized / Editable Transcript</label>
+            <textarea id="v2-voice-transcript" class="form-input" rows="3" placeholder="Your spoken words will appear here so you can edit before sending…"></textarea>
+          </div>
+
+          <div class="v2-voice-controls-row">
+            <button type="button" id="v2-voice-send-btn" class="btn btn-primary">Send &amp; Speak Reply</button>
+            <button type="button" id="v2-voice-play-btn" class="btn btn-secondary">▶ Play</button>
+            <button type="button" id="v2-voice-pause-btn" class="btn btn-secondary">⏸ Pause / Resume</button>
+            <button type="button" id="v2-voice-stop-btn" class="btn btn-secondary">⏹ Stop</button>
+          </div>
+
+          <div id="v2-voice-reply" class="v2-voice-reply-box" hidden></div>
+          <div class="v2-disclaimer-bar">Voice recognition runs in your browser (best on Chrome/Edge). API keys are never exposed to the frontend.</div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           V2 TAB 6 — PRIVATE MEDICAL REPORTS VAULT
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="reports-pane" class="tab-pane" aria-labelledby="v2-reports-heading" hidden>
+        <div class="v2-section-header">
+          <div>
+            <h2 id="v2-reports-heading">Medical Reports Vault</h2>
+            <p>Privately upload PDF, JPG, or PNG lab reports. Files are validated, stored outside public URLs, and accessible only to your account.</p>
+          </div>
+        </div>
+        <div class="v2-card" style="margin-bottom:20px">
+          <form id="v2-report-upload-form" class="v2-form-stack">
+            <div class="v2-field-group">
+              <label for="v2-report-file-input">Upload Report (PDF, JPG, JPEG, PNG — max 8 MB)</label>
+              <input id="v2-report-file-input" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="form-input">
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary">Upload Securely</button>
+              <span id="v2-report-upload-status" role="status" style="font-size:0.86rem;color:var(--v2-muted)"></span>
+            </div>
+          </form>
+        </div>
+        <div id="v2-report-explanation-box" class="v2-card" style="margin-bottom:20px" hidden></div>
+        <div id="v2-reports-list" class="v2-reports-grid"></div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           V2 TAB 7 — CONVERSATION HISTORY
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="conversations-pane" class="tab-pane" aria-labelledby="v2-convs-heading" hidden>
+        <div class="v2-section-header">
+          <div>
+            <h2 id="v2-convs-heading">Conversation History</h2>
+            <p>Resume or delete past consultations with any AI health specialist.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="v2-conv-history-filter" class="form-select" aria-label="Filter by specialist"></select>
+            <button type="button" id="v2-btn-clear-all-convs" class="btn btn-sm btn-secondary">Clear All</button>
+          </div>
+        </div>
+        <div class="v2-card">
+          <ul id="v2-conv-history-list" class="v2-activity-list"></ul>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           V2 TAB 8 — PROFILE & SETTINGS
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="profile-pane" class="tab-pane" aria-labelledby="v2-prof-heading" hidden>
+        <div class="v2-section-header">
+          <div>
+            <h2 id="v2-prof-heading">Profile &amp; Settings</h2>
+            <p>Manage your preferences, privacy settings, data exports, password, and account.</p>
+          </div>
+        </div>
+        <div class="v2-profile-grid">
+          <div class="v2-card">
+            <h3>Health Profile &amp; Privacy</h3>
+            <form id="v2-profile-form" class="v2-form-stack">
+              <div class="v2-field-group"><label for="v2-prof-name">Full Name</label><input id="v2-prof-name" class="form-input" readonly></div>
+              <div class="v2-field-group"><label for="v2-prof-email">Email</label><input id="v2-prof-email" class="form-input" readonly></div>
+              <div class="v2-field-group"><label for="v2-prof-age">Age Group</label><input id="v2-prof-age" class="form-input" placeholder="e.g. 25-34"></div>
+              <div class="v2-field-group"><label for="v2-prof-sex">Sex (optional)</label><input id="v2-prof-sex" class="form-input" placeholder="Optional"></div>
+              <div class="v2-field-group"><label for="v2-prof-allergies">Allergies (optional)</label><input id="v2-prof-allergies" class="form-input" placeholder="e.g. peanuts, penicillin"></div>
+              <div class="v2-field-group"><label for="v2-prof-diet">Dietary Preference</label><input id="v2-prof-diet" class="form-input" placeholder="e.g. vegetarian, balanced"></div>
+              <label class="v2-inline-check"><input id="v2-prof-save-convs" type="checkbox" checked> Save AI conversations to my account</label>
+              <button type="submit" class="btn btn-primary">Save Preferences</button>
+              <span id="v2-profile-status" role="status" style="font-size:0.84rem;color:var(--v2-teal)"></span>
+            </form>
+          </div>
+          <div class="v2-card">
+            <h3>Data Export &amp; Security</h3>
+            <div class="v2-form-stack">
+              <button type="button" id="v2-btn-export-data" class="btn btn-secondary">⬇️ Export All My Data (JSON)</button>
+              <hr style="border:none;border-top:1px solid var(--v2-border);margin:6px 0">
+              <form id="v2-change-pw-form" class="v2-form-stack">
+                <strong style="font-size:0.9rem">Change Password</strong>
+                <input id="v2-curr-pw" type="password" class="form-input" placeholder="Current password" required>
+                <input id="v2-new-pw" type="password" class="form-input" placeholder="New password (8+ chars, Aa1)" required>
+                <button type="submit" class="btn btn-primary">Update Password</button>
+                <span id="v2-pw-status" role="status" style="font-size:0.84rem;color:var(--v2-muted)"></span>
+              </form>
+              <hr style="border:none;border-top:1px solid var(--v2-border);margin:6px 0">
+              <form id="v2-delete-account-form" class="v2-form-stack">
+                <strong style="font-size:0.9rem;color:var(--v2-danger)">Delete Account</strong>
+                <input id="v2-del-pw" type="password" class="form-input" placeholder="Confirm password to delete" required>
+                <button type="submit" class="btn btn-secondary" style="color:var(--v2-danger)">Delete Account Permanently</button>
+                <span id="v2-del-status" role="status" style="font-size:0.84rem;color:var(--v2-danger)"></span>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           TAB 1 — HEALTH ASSESSMENT (Preserved ML System)
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="assessment-pane" class="tab-pane" aria-labelledby="assessment-heading" hidden>
+
+        <div class="hero-heading">
+          <h2 id="assessment-heading" tabindex="-1">What would you like to learn about?</h2>
+          <p>Choose a health topic, enter any answers or readings you have, and leave the rest blank. You do not need a medical report to try the demo.</p>
+        </div>
+
+        <!-- 6 Condition Cards -->
+        <div class="condition-picker-section">
+          <div class="section-title-bar">
+            <h3><span class="step-number">1</span> Choose a topic</h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Pick one topic to see its questions</span>
+          </div>
+          <div class="condition-grid" id="condition-selector-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Dynamic Assessment Form -->
+        <div class="assessment-card">
+          <div class="assessment-step-heading">
+            <span class="step-number">2</span>
+            <div>
+              <h3>Answer what you can</h3>
+              <p>Use your own records if you have them. Leave anything you do not know blank. Sample answers are optional examples.</p>
+            </div>
+          </div>
+          <div class="form-header-bar">
+            <div class="active-cond-info">
+              <div class="active-cond-icon" id="current-cond-icon">❤️</div>
+              <div class="active-cond-text">
+                <h3>
+                  <span id="current-cond-title">Heart health</span>
+                  <span class="tag-badge" id="current-cond-badge">Heart and blood vessels</span>
+                </h3>
+                <p id="current-cond-desc">This learning demo uses some heart-related readings and answers. It cannot tell whether you have heart disease.</p>
+              </div>
+            </div>
+          </div>
+          <p class="comorbidity-prefill-status" id="comorbidity-prefill-status" role="status" hidden></p>
+
+          <!-- Upload Medical Report / Lab Document Dropzone -->
+          <details class="optional-tools" id="upload-report-section">
+            <summary>Have a report? Try filling in readings from it (optional)</summary>
+            <div class="optional-tools-content">
+            <!-- Scanner offline / Local File Notice -->
+            <div class="scanner-offline-banner" id="scanner-offline-banner" hidden>
+              <div class="scanner-offline-badge">💡 Report reading is not available</div>
+              <p>To read a PDF or photo, the website needs its report-reading service to be running. The example reports below let you try the form without uploading a real file.</p>
+            </div>
+
+            <div class="upload-dropzone" id="report-dropzone" role="group" aria-label="Optional medical report import">
+              <input type="file" id="report-file-input" class="file-input-hidden" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,.txt" aria-label="Upload Medical Report">
+              <div class="dropzone-content">
+                <div class="dropzone-icon-box">
+                  <span class="dropzone-icon">📋</span>
+                  <span class="dropzone-sparkle">✨</span>
+                </div>
+                <div class="dropzone-text">
+                  <h4>Fill in the form from a report</h4>
+                  <p>Choose a lab report or prescription (<strong>PDF, JPG, PNG</strong>), or <button type="button" class="btn-browse-link" id="btn-browse-report">choose a file</button>. Check every copied value against your report.</p>
+                </div>
+                <div class="dropzone-badges">
+                  <span class="file-type-badge">PDF</span>
+                  <span class="file-type-badge">JPG</span>
+                  <span class="file-type-badge">PNG</span>
+                </div>
+              </div>
+            </div>
+            <p class="upload-privacy-notice">When report reading is available, your file is sent to this website's server and Google’s AI service to copy readings. For photos and scanned PDFs, AI reads the text from the image and can make mistakes. Check every copied value against your original. Remove personal details when possible, and upload only files you are allowed to share. Nothing is added to the form until you review it.</p>
+
+            <div class="scanner-status-toolbar">
+              <p class="scanner-connection-status" id="scanner-connection-status" role="status" aria-live="polite">Checking report reader…</p>
+              <button type="button" class="btn-config-key" id="btn-open-gemini-modal">Set up report reading</button>
+            </div>
+
+            <!-- Upload / Scanning Status & Feedback Banner -->
+            <div class="upload-status-card" id="upload-status-card" hidden>
+              <div class="upload-status-header">
+                <div class="upload-file-info">
+                  <span class="upload-file-icon" id="upload-file-icon">📄</span>
+                  <div>
+                    <strong id="upload-filename">medical_report.pdf</strong>
+                    <span id="upload-filesize">245 KB</span>
+                  </div>
+                </div>
+                <button type="button" class="btn-close-upload" id="btn-close-upload" title="Clear uploaded document">✕ Clear</button>
+              </div>
+
+              <!-- Scanning Progress Animation -->
+              <div class="upload-progress-box" id="upload-progress-box">
+                <div class="upload-progress-bar">
+                  <div class="upload-progress-fill" id="upload-progress-fill"></div>
+                </div>
+                <span class="upload-progress-text" id="upload-progress-text">Reading your report…</span>
+              </div>
+
+              <!-- Extraction Results List -->
+              <div class="upload-results-box" id="upload-results-box" hidden>
+                <div class="upload-results-summary" id="upload-results-summary">
+                  ✅ Readings found for this form:
+                </div>
+                <div class="upload-backend-help" id="upload-backend-help" hidden>
+                  <strong>The report reader is not running.</strong>
+                  <span>Start the website service, then open the site from that service. Opening the HTML file directly will not enable report reading.</span>
+                </div>
+                <div class="extracted-chips-grid" id="extracted-chips-grid">
+                  <!-- Dynamically populated chips -->
+                </div>
+                <div class="upload-missing-fields" id="upload-missing-fields" hidden></div>
+                <div class="upload-results-footer">
+                  <span class="upload-notice" id="upload-notice" hidden>Detected values are editable. Review them before running the assessment.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Demo Sample Reports -->
+            <div class="sample-reports-bar">
+              <span class="sample-reports-label">💡 Try an example report (made-up values):</span>
+              <div class="sample-report-buttons">
+                <button type="button" class="btn-sample-report" data-sample="cardiac">❤️ Heart blood-test example</button>
+                <button type="button" class="btn-sample-report" data-sample="diabetic">🩸 Blood-sugar test example</button>
+                <button type="button" class="btn-sample-report" data-sample="kidney">🫘 Kidney test example</button>
+                <button type="button" class="btn-sample-report" data-sample="liver">🍂 Liver test example</button>
+              </div>
+            </div>
+            </div>
+          </details>
+
+          <!-- Quick Demo Presets & Voice Fill -->
+          <div class="presets-banner">
+            <div class="presets-banner-row">
+              <div class="presets-left">
+                <span class="presets-label">Try made-up examples (optional):</span>
+                <div class="preset-buttons" id="preset-buttons-container">
+                  <!-- Dynamically populated -->
+                </div>
+              </div>
+              <div class="presets-right">
+                <button type="button" class="btn-voice-fill" id="btn-voice-input" title="Voice-assisted form input">
+                  <span class="voice-mic-icon" aria-hidden="true">🎙️</span>
+                  <span id="voice-btn-label">Voice Fill</span>
+                </button>
+              </div>
+            </div>
+            <div class="voice-listening-panel" id="voice-listening-panel" hidden role="status" aria-live="polite">
+              <div class="voice-listening-header">
+                <div class="voice-listening-indicator">
+                  <span class="voice-pulse-circle"></span>
+                  <strong id="voice-status-heading">Listening hands-free…</strong>
+                </div>
+                <div class="voice-actions-row">
+                  <button type="button" class="btn-voice-apply" id="btn-voice-apply" title="Apply spoken readings to form">✅ Apply Now</button>
+                  <button type="button" class="btn-voice-stop" id="btn-voice-stop" title="Stop listening">✕ Close</button>
+                </div>
+              </div>
+              <p class="voice-live-text" id="voice-live-text">Speak your readings, e.g. "Systolic 130, Diastolic 85, Fasting Glucose 110, Non-smoker"</p>
+              <p class="voice-detected-chips" id="voice-detected-chips" aria-live="assertive" role="status" hidden></p>
+              
+              <div class="voice-manual-fallback">
+                <div class="voice-fallback-label">Or test by typing/pasting spoken phrase:</div>
+                <div class="voice-fallback-row">
+                  <input type="text" id="voice-manual-input" class="form-input voice-fallback-input" placeholder="e.g. Systolic 130, Diastolic 85, Fasting sugar 110, Non-smoker">
+                  <button type="button" class="btn-voice-test-apply" id="btn-voice-manual-apply">Parse &amp; Fill</button>
+                </div>
+              </div>
+            </div>
+            <p class="preset-demo-note" id="preset-demo-feedback" role="status" aria-live="polite">Examples are fictional and only demonstrate the interface. Review every value before submitting.</p>
+          </div>
+
+          <!-- Dynamic Parameter Form -->
+          <form id="dynamic-health-form" novalidate>
+            <p class="assessment-optional-note" role="note">
+              You do not need every reading. Leave anything you do not know blank, and enter at least one answer or reading. For the blood-sugar topic, enter both height and weight if you want the app to work out your body mass index (BMI). If information is missing, the demo may use example-based estimates, so its result is even less informative.
+            </p>
+            <div class="dynamic-form-grid" id="dynamic-fields-grid">
+              <!-- Dynamically populated -->
+            </div>
+            <div id="form-validation-message" class="form-validation-message" role="alert" aria-live="polite" tabindex="-1" hidden></div>
+
+            <p class="assessment-optional-note" role="note"><strong>Step 3:</strong> Select “Show my demo result” to see how this learning demo scores your answers.</p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btn-submit-assessment">
+                Show my demo result
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-reset-form">
+                ↺ Reset Form
+              </button>
+            </div>
+            <div id="assessment-feedback" class="assessment-feedback" role="alert" tabindex="-1" hidden></div>
+          </form>
+        </div>
+
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           TAB 2 — RISK RESULTS
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="results-pane" class="tab-pane" aria-label="Risk assessment results" hidden>
+
+        <!-- ── Hero Risk Score Card ── -->
+        <section class="result-score-hero" id="result-score-hero" aria-labelledby="hero-score-label" hidden>
+          <div class="hero-score-left">
+            <div class="hero-score-condition-row">
+              <span class="hero-score-icon" id="hero-score-icon">🩺</span>
+              <span class="hero-score-condition-name" id="hero-score-condition-name">Assessment</span>
+            </div>
+            <p class="hero-score-eyebrow" id="hero-score-label">Demo score only</p>
+            <div class="hero-score-number-row">
+              <span class="hero-score-number" id="hero-score-number" aria-live="polite">—</span>
+              <span class="hero-score-denom">/ 100</span>
+            </div>
+            <span class="hero-score-band-badge" id="hero-score-band">—</span>
+            <p class="hero-score-disclaimer">This score comes from made-up example data. It is not your chance of having an illness, and a low score cannot rule out a health problem.</p>
+          </div>
+          <div class="hero-score-right" aria-hidden="true">
+            <svg class="hero-score-ring" viewBox="0 0 120 120" role="img" aria-hidden="true">
+              <circle class="hero-ring-track" cx="60" cy="60" r="50" />
+              <circle class="hero-ring-fill" id="hero-ring-fill" cx="60" cy="60" r="50"
+                stroke-dasharray="314"
+                stroke-dashoffset="314"
+                stroke-linecap="round" />
+            </svg>
+            <span class="hero-ring-label" id="hero-ring-label">0</span>
+          </div>
+        </section>
+
+
+
+        <section class="results-next-step-card" aria-labelledby="results-next-step-title">
+          <div class="results-next-step-icon" aria-hidden="true">→</div>
+          <div class="results-next-step-copy">
+            <p class="results-next-step-eyebrow">A helpful next step</p>
+            <h3 id="results-next-step-title">General information</h3>
+            <p id="results-next-step-text">Complete an assessment to see a general next step.</p>
+          </div>
+          <button class="btn btn-secondary" data-jump-tab="explanation">Read the explanation</button>
+        </section>
+
+        <section class="what-if-card" id="what-if-card" aria-labelledby="what-if-title">
+          <div class="what-if-header">
+            <div class="what-if-title">
+              <span class="what-if-icon" aria-hidden="true">↔</span>
+              <div>
+                <h3 id="what-if-title">Try a “what if?” example</h3>
+                <p>Change a copy of your answers to see how this demo score changes. This is not a prediction about your health.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary what-if-toggle-btn" id="what-if-header-toggle" aria-label="Open input scenario tool" aria-expanded="false" aria-controls="what-if-content" disabled>
+              <span id="what-if-toggle-label">Try an example</span>
+            </button>
+          </div>
+
+          <div class="what-if-content" id="what-if-content" hidden>
+            <p class="what-if-disclaimer" role="note">This changes a temporary copy only. It does not change your saved result or show what a treatment or lifestyle change would do to your health.</p>
+            <div class="what-if-grid">
+              <div class="what-if-controls" id="what-if-controls" aria-label="Hypothetical assessment inputs"></div>
+
+              <aside class="what-if-impact-box" aria-labelledby="what-if-comparison-title">
+                <div class="what-if-impact-header">
+                  <div>
+                    <span class="what-if-badge" id="what-if-comparison-title">Demo comparison</span>
+                  </div>
+                  <button type="button" class="btn-what-if-reset" id="btn-what-if-reset" title="Restore all scenario inputs to your submitted answers" disabled>Reset to assessment</button>
+                </div>
+
+                <div class="what-if-scores-row" aria-live="polite">
+                  <div class="what-if-score-col">
+                    <span class="what-if-score-label">Your original demo score</span>
+                    <span class="what-if-score-num current" id="what-if-orig-score">— / 100</span>
+                  </div>
+                  <div class="what-if-arrow" aria-hidden="true">→</div>
+                  <div class="what-if-score-col">
+                    <span class="what-if-score-label">Changed-answer demo score</span>
+                    <span class="what-if-score-num simulated" id="what-if-sim-score">— / 100</span>
+                  </div>
+                </div>
+
+                <div class="what-if-delta-badge" id="what-if-delta-badge" role="status">No scenario changes</div>
+                <p class="what-if-summary-text" id="what-if-summary-text">Change an answer to compare its effect on the demo score.</p>
+
+                <div class="what-if-detail-columns">
+                  <section aria-labelledby="what-if-values-title">
+                    <h4 id="what-if-values-title">Changed inputs</h4>
+                    <ul class="what-if-detail-list" id="what-if-change-list"><li>No inputs changed.</li></ul>
+                  </section>
+                  <section aria-labelledby="what-if-points-title">
+                    <h4 id="what-if-points-title">Changed demo points</h4>
+                    <ul class="what-if-detail-list" id="what-if-factor-list"><li>Adjust an input to see which rule points changed.</li></ul>
+                  </section>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- Point-based score explanation -->
+        <div class="charts-grid">
+          <section class="chart-card factor-points-card point-profile-card" aria-labelledby="factor-profile-title">
+            <div class="chart-card-header">
+            <h3 id="factor-profile-title">How this demo gave points</h3>
+              <span class="chart-context-label">Demo points</span>
+            </div>
+            <p class="factor-chart-description" id="factor-profile-description">This chart shows which answers the demo gave points to. These points do not measure your health.</p>
+            <div class="chart-container-box factor-points-container profile-chart-container">
+              <canvas id="factorProfileChart" role="img" aria-label="Chart showing how the demo assigned points to your answers." aria-describedby="factor-profile-description"></canvas>
+              <p class="chart-unavailable-message" id="factor-profile-fallback" role="status" hidden>The chart could not load. See the guide below for an explanation of the demo points.</p>
+            </div>
+          </section>
+          <section class="chart-card factor-points-card factor-ranking-card" aria-labelledby="factor-chart-title">
+            <div class="chart-card-header">
+              <h3 id="factor-chart-title">Which answers got the most points?</h3>
+              <span class="chart-context-label" id="factor-chart-unit">Demo points</span>
+            </div>
+            <p class="factor-chart-description" id="factor-chart-description">Longer bars mean the demo gave that answer more points. This is not a measure of your health.</p>
+            <div class="chart-container-box factor-points-container">
+              <canvas id="factorPointsChart" role="img" aria-label="Bar chart showing which answers got the most demo points." aria-describedby="factor-chart-description"></canvas>
+              <p class="chart-unavailable-message" id="factor-chart-fallback" role="status" hidden>The chart could not load. See the guide below for an explanation of the demo points.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="chart-card factor-reference-card" aria-labelledby="factor-reference-title">
+          <div class="chart-card-header">
+            <div>
+              <p class="factor-reference-eyebrow">What these numbers mean</p>
+              <h3 id="factor-reference-title">Your answers and the demo’s points</h3>
+            </div>
+            <span class="chart-context-label">Reference guide</span>
+          </div>
+          <p class="factor-reference-intro">These charts show how this demo assigns points; they are not medical results. Health ranges are general information, not personal targets. For lab tests, use the range printed on your own report.</p>
+          <div id="factor-reference-grid" class="factor-reference-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="comorbidity-watch-card" id="comorbidity-watch-card" aria-labelledby="comorbidity-watch-title" hidden>
+          <div class="comorbidity-header">
+            <div class="comorbidity-title-group">
+              <span class="comorbidity-icon" aria-hidden="true">🔗</span>
+              <div>
+                <h3 id="comorbidity-watch-title">Related health topics</h3>
+                <p id="comorbidity-watch-summary">Related health topics to discuss with a healthcare professional.</p>
+              </div>
+            </div>
+            <span class="comorbidity-badge">Educational links, not a diagnosis</span>
+          </div>
+          <div class="comorbidity-grid" id="comorbidity-watch-grid"></div>
+          <p class="comorbidity-disclaimer">These are related topics only. Choosing one opens a separate demo; it does not mean you have another condition.</p>
+        </section>
+
+        <!-- Recorded Parameters -->
+        <div class="biomarkers-card">
+          <h3 style="font-size: 1.05rem; font-weight: 700;">Details used in this demo</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">These are the answers and readings included in the demo:</p>
+          <div class="biomarkers-grid" id="biomarkers-chips-container">
+            <!-- Dynamically populated -->
+          </div>
+          <p class="results-data-note" id="results-data-note"><strong>Please remember:</strong> This score uses made-up example data. It is not a medical result or your chance of having an illness. A low score cannot rule out a health problem or emergency. Get urgent medical help for severe or sudden symptoms.</p>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button class="btn btn-secondary" data-jump-tab="assessment">← Back to start</button>
+          <button class="btn btn-primary" data-jump-tab="explanation">Understand this result →</button>
+        </div>
+
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           TAB 3 — AI HEALTH ADVISOR
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="explanation-pane" class="tab-pane" aria-labelledby="expl-condition-title" hidden>
+
+        <div class="results-header-banner">
+          <div class="results-header-title">
+            <div class="active-cond-icon" id="expl-condition-icon" style="width: 50px; height: 50px; font-size: 26px;">🤖</div>
+            <div>
+              <h2 id="expl-condition-title" tabindex="-1">Understand your demo result</h2>
+              <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 2px;">
+                Simple information to help you understand the demo. This is not medical advice.
+              </p>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-secondary btn-print-report" title="Opens browser print dialog — choose 'Save as PDF' to export" hidden>🖨️ Print / Save Summary</button>
+        </div>
+
+        <!-- AI Narrative -->
+        <div class="explanation-card">
+          <div class="ai-badge-header">
+            <span class="ai-pill">About this demo result</span>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">A plain-language explanation, not medical advice</span>
+          </div>
+
+          <div class="ai-explanation-content" id="ai-narrative-text">
+            <p>Your assessment results will appear here after running an evaluation.</p>
+          </div>
+
+          <h4 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 8px;">📌 Main points</h4>
+          <div class="key-insights-list" id="ai-insights-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <p class="field-helper" role="note">These general notes are not personal medical advice. Do not change medicines or treatment because of this page. Ask a healthcare professional what is right for you.</p>
+        <div class="recommendations-grid">
+          <div class="rec-card">
+            <h3>🥗 Food and drink</h3>
+            <ul class="rec-list" id="rec-dietary-list"></ul>
+          </div>
+          <div class="rec-card">
+            <h3>🏃 Everyday habits and movement</h3>
+            <ul class="rec-list" id="rec-lifestyle-list"></ul>
+          </div>
+          <div class="rec-card rec-card-full">
+            <h3>📋 What to discuss with a healthcare professional</h3>
+            <ul class="rec-list" id="rec-monitoring-list"></ul>
+          </div>
+        </div>
+
+        <div class="report-options-card">
+          <div>
+            <h3>📝 Add a date to your saved copy</h3>
+            <p>The date is optional. Your name and other identifying details are not requested or included.</p>
+          </div>
+          <label class="form-label" for="print-assessment-date">Assessment date (optional)
+            <input class="form-input" id="print-assessment-date" type="date">
+          </label>
+        </div>
+
+        <div style="margin-top: 26px; display: flex; justify-content: flex-end; gap: 12px;">
+          <button class="btn btn-secondary" data-jump-tab="assessment">🔄 Try another topic</button>
+          <button class="btn btn-primary btn-print-report" title="Opens browser print dialog — choose 'Save as PDF' to export">🖨️ Print / Save Summary</button>
+        </div>
+
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           TAB 4 — HEALTH GUIDE  (new knowledge section)
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="guide-pane" class="tab-pane" aria-labelledby="guide-heading" hidden>
+
+        <div class="guide-hero">
+          <h2 id="guide-heading" tabindex="-1">Health topics</h2>
+          <p>
+            Read simple information about six health topics, possible symptoms, warning signs, and when to seek help. Some conditions have few or no symptoms. This guide cannot diagnose or rule out an illness.
+          </p>
+        </div>
+
+        <!-- Condition Pill Selector -->
+        <div class="guide-condition-pills" id="guide-pills-container" role="group" aria-label="Choose a health guide topic">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Content panels — one per condition, rendered by JS -->
+        <div id="guide-panels-container">
+          <!-- Dynamically populated -->
+        </div>
+
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────────
+           TAB 5 — MY HEALTH RECORDS
+           ───────────────────────────────────────────────────────────────── -->
+      <section id="history-pane" class="tab-pane" aria-labelledby="history-heading" hidden>
+
+        <div class="results-header-banner">
+          <div>
+            <h2 id="history-heading" tabindex="-1">My saved demo results</h2>
+            <p class="history-intro">
+              Each entry shows the date, topic, demo score, and information you entered. The score is not your chance of having an illness or a diagnosis. Results are saved in this browser; the website may also save a copy on its server.
+            </p>
+          </div>
+          <div class="history-actions">
+            <button class="btn btn-sm btn-secondary" id="btn-export-history" title="Download a copy of your saved results">⬇️ Download my results</button>
+            <button class="btn btn-sm btn-secondary" id="btn-clear-history">🗑️ Delete my saved results</button>
+          </div>
+        </div>
+
+        <div class="history-toolbar">
+          <label class="form-label" for="history-condition-filter">Choose a topic</label>
+          <select class="form-select" id="history-condition-filter" aria-label="Choose a condition for history comparison"></select>
+          <span class="history-privacy-note">The chart compares saved demo scores only. It cannot show whether your health has changed.</span>
+        </div>
+        <p id="history-storage-message" class="history-storage-message" role="status" aria-live="polite" hidden></p>
+        <div class="chart-card history-trend-card">
+          <div class="chart-card-header">
+            <h3 id="history-trend-title">📈 My demo score history</h3>
+            <span class="history-record-count" id="history-record-count">No results yet</span>
+          </div>
+          <div class="chart-container-box">
+            <canvas id="historyTrendChart" aria-label="Demonstration score history chart"></canvas>
+          </div>
+          <p id="history-trend-empty" class="history-trend-empty">Save more than one result for a topic to compare demo scores.</p>
+        </div>
+
+        <div class="history-table-wrapper">
+          <table class="history-table">
+            <caption class="history-table-caption">Saved demo results</caption>
+            <thead>
+              <tr>
+                <th scope="col">Record</th>
+                <th scope="col">Date &amp; Time</th>
+                <th scope="col">Topic</th>
+                <th scope="col">Demo score / 100</th>
+                <th scope="col">Demo score band</th>
+                <th scope="col">Details you entered</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+          <div id="history-empty-state" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">📋</div>
+            <p>No saved results yet. Try a topic to save your first one.</p>
+          </div>
+        </div>
+        <p class="history-comparison-disclaimer">These charts compare demo scores only. A change does not prove that your health has improved or worsened. Talk with a healthcare professional about health concerns.</p>
+
+      </section>
+
+    </div>
+  </main>
+
+  <section id="print-report" class="print-report" aria-label="Printable health assessment report"></section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       LOADING OVERLAY
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="gemini-modal-backdrop" hidden>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="gemini-modal-title" aria-describedby="gemini-modal-description">
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon" aria-hidden="true">🔐</span>
+          <h2 id="gemini-modal-title">Set up report reading</h2>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-gemini-modal" aria-label="Close scanner setup">✕</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-desc" id="gemini-modal-description">Report reading needs a Google AI key. When you enter it here, it is sent to the website service and kept in memory only until that service restarts. It is not saved in this browser or in the project files. Never enter a key on a website you do not trust.</p>
+        <div class="gemini-status-indicator" role="status" aria-live="polite">
+          <span class="status-dot" id="modal-status-dot" aria-hidden="true"></span>
+          <span id="modal-gemini-status-text">Checking configuration…</span>
+        </div>
+        <form id="gemini-key-form">
+          <label class="form-label" for="input-gemini-key">Google AI key</label>
+          <div class="key-input-wrapper">
+            <input class="form-input" id="input-gemini-key" type="password" autocomplete="new-password" spellcheck="false" maxlength="512" required>
+            <button type="button" class="btn-toggle-key-visibility" id="btn-toggle-key" aria-label="Show API key" aria-pressed="false">Show</button>
+          </div>
+          <div class="modal-help-links"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a key from Google AI Studio</a></div>
+          <p class="gemini-key-feedback" id="gemini-key-feedback" role="status" aria-live="polite" hidden></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="btn-clear-gemini-key">Use server key instead</button>
+            <button type="submit" class="btn btn-primary">Use key for this run</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+     V2 TAB — CLAIM VERIFICATION DASHBOARD
+     ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="verify-pane" class="tab-pane" aria-labelledby="verify-pane-title" hidden>
+    <div class="verify-header">
+      <span class="v2-hero-eyebrow">Fact Verification</span>
+      <h2 id="verify-pane-title">Verify an AI-generated response</h2>
+      <p class="verify-intro">
+        Paste an AI response. The system extracts individual claims, retrieves evidence,
+        checks each claim, and produces a clear summary of what is supported, contradicted,
+        unsupported, or unverifiable — with citations and a corrected answer.
+      </p>
+    </div>
+
+    <form id="verify-form" class="verify-form" novalidate>
+      <div class="verify-field">
+        <label class="auth-label" for="verify-response-input">AI-generated response</label>
+        <textarea id="verify-response-input" class="form-input verify-textarea" rows="7"
+          placeholder="Paste the AI response you want to verify..." required></textarea>
+      </div>
+      <div class="verify-field">
+        <label class="auth-label" for="verify-question-input">Optional original question or context</label>
+        <textarea id="verify-question-input" class="form-input verify-textarea" rows="2"
+          placeholder="Optional: the question the AI was answering, or extra context."></textarea>
+      </div>
+      <div class="verify-actions">
+        <button type="submit" class="auth-submit-btn verify-submit" id="verify-submit-btn">Verify response</button>
+        <button type="button" class="btn btn-secondary" id="verify-clear-btn">Clear</button>
+      </div>
+    </form>
+
+    <div id="verify-status" class="verify-status" role="status" aria-live="polite" hidden></div>
+
+    <div id="verify-progress" class="verify-progress" hidden>
+      <div class="verify-progress-bar"><div class="verify-progress-fill" id="verify-progress-fill"></div></div>
+      <span id="verify-progress-text" class="verify-progress-text" role="status" aria-live="polite">Verifying…</span>
+    </div>
+
+    <section id="verify-result" class="verify-result" hidden aria-live="polite">
+      <div class="verify-distinctions" role="list">
+        <div class="verify-distinction" role="listitem">
+          <span class="verify-distinction-label">Original AI response</span>
+          <div class="verify-original" id="verify-original"></div>
+        </div>
+      </div>
+
+      <div id="verify-summary" class="verify-summary"></div>
+
+      <div id="verify-claims" class="verify-claims"></div>
+
+      <div class="verify-distinctions" style="margin-top:20px">
+        <div class="verify-distinction" role="listitem">
+          <span class="verify-distinction-label">Corrected response</span>
+          <div class="verify-corrected" id="verify-corrected"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <div class="loading-overlay" id="loading-overlay" aria-hidden="true">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <h3 class="loading-title">Preparing your demo result</h3>
+      <p class="loading-status-text" id="loading-step-text" role="status" aria-live="polite">Preparing your demo result…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>HealthPulse</strong> &bull; Health learning demo
+        <div style="font-size: 0.75rem; margin-top: 3px;">
+          College PBL Project &bull; Pure HTML5, CSS3 &amp; Vanilla JavaScript
+        </div>
+      </div>
+      <div class="footer-tags">
+        <span class="tag">❤️ Heart</span>
+        <span class="tag">🩸 Diabetes</span>
+        <span class="tag">🩺 Hypertension</span>
+        <span class="tag">🧠 Stroke</span>
+        <span class="tag">🫘 Kidney</span>
+        <span class="tag">🍂 Liver</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Scripts -->
+  <script src="js/conditions.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/reference-guides.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/healthguide.js"></script>
+  <script src="js/report_parser.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/v2.js"></script>
+  <script src="js/verify-ui.js"></script>
+
+</body>
+</html>

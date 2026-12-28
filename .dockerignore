@@ -1,0 +1,14 @@
+.env
+.env.*
+*.db*
+*.sqlite*
+*.log
+private_uploads/
+.venv/
+venv/
+__pycache__/
+dist/
+.git/
+.secret_key
+
+.flask_secret
